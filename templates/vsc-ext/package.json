@@ -18,6 +18,8 @@
     "vscode": "^1.146.0"
   },
   "files": [
+    "CHANGELOG.md",
+    "LICENSE",
     "out/extension.cjs"
   ],
   "license": "ISC",
