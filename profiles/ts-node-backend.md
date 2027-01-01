@@ -97,7 +97,7 @@ Bumping taut later: set the new tag in `package.json`, send `package-lock.json`,
 ## Verify
 
 1. `npm run validate` — clean: type-check, lint, `taut-check` (every change decided, no record stale, no inline disables), the tests and the stats check.
-   And `node ~/.claude/skills/gitignore-hygiene/scripts/check.mjs` exits 0: every `.gitignore` entry live or declared.
+   And `npx --yes gitignore-reason` exits 0: every `.gitignore` entry live or declared.
 2. Smoke: server stack → start `npm run dev` in background, `GET /health` returns 200, stop it. Plain → `npx tsx src/index.ts` exits 0 with the startup log line.
 3. `npm run build` — emits `dist/index.js` with its imports rewritten to `.js`, and no test files; `npm start` behaves like the smoke run.
 4. `npm run test` — clean, and actually asserts something real (not a placeholder). At minimum: the render/pure-logic layer, both auth middleware branches if any, and — if server stack chosen — one supertest pass through the real app confirming the happy path and one error path.

@@ -77,7 +77,7 @@ Add the project name once it is flagged (it appears in every manifest). Check wi
 
 ## Verify
 
-1. `npm run validate` passes clean, and `node ~/.claude/skills/gitignore-hygiene/scripts/check.mjs` exits 0.
+1. `npm run validate` passes clean, and `npx --yes gitignore-reason` exits 0.
 2. The engines test fails when one workspace's range is changed (`">=24"`), and passes again once it is restored.
 3. Smoke, the server in dev: `npm run dev:server` in the background, `GET /health` answers `200 {"status":"ok"}`, stop it (with its child process, and check the port is free).
 4. `npm run build`: `packages/server/dist/index.js` imports `./app.js` and holds no test files, `packages/client/dist/index.html` exists; `npm start --workspace @<name>/server` answers like the dev run.

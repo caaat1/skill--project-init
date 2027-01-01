@@ -107,7 +107,7 @@ No `dotenv` here — nothing in this profile reads `.env`; if the extension late
 ## Verify
 
 1. `npm run validate` — clean: type-check, lint, `taut-check` (every change decided, no record stale, no inline disables) and the stats check; add `npm run test` once testing is wired.
-   And `node ~/.claude/skills/gitignore-hygiene/scripts/check.mjs` exits 0.
+   And `npx --yes gitignore-reason` exits 0.
 2. `npm run compile` — emits `out/extension.cjs` with no esbuild errors.
 3. `npm run package` (create `dist/vsix/` first — `vsce` doesn't create nested output dirs itself; it asks before packaging without a `repository` field or LICENSE) — confirm it exits zero and read its own "Files included in the VSIX" listing: `package.json` and `out/extension.cjs`, nothing else (see Packaging note).
 4. `npm run stats:general` — exits 0 and prints the path of `stats/general/graph.html`; confirm a fresh `stats/general/data/<timestamp>.json` measuring *this* project's own `src/`, and the page reading the project's name and "as of `<that snapshot's timestamp>`". `npm run stats:general:check` — exits 0.
